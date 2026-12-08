@@ -52,6 +52,11 @@ static void on_event(void *arg, esp_event_base_t base, int32_t id, void *data)
     if (base == WIFI_EVENT && id == WIFI_EVENT_STA_START) {
         connect_sta();
     } else if (base == WIFI_EVENT && id == WIFI_EVENT_STA_DISCONNECTED) {
+        wifi_event_sta_disconnected_t *e = data;
+        ESP_LOGW(TAG, "disconnected, reason %d%s", e->reason,
+                 e->reason == WIFI_REASON_4WAY_HANDSHAKE_TIMEOUT ||
+                 e->reason == WIFI_REASON_AUTH_FAIL ? " (wrong password?)"
+                 : e->reason == WIFI_REASON_NO_AP_FOUND ? " (network not found)" : "");
         ip_str[0] = 0;
         vTaskDelay(pdMS_TO_TICKS(2000));
         connect_sta();
@@ -73,7 +78,11 @@ bool net_set_wifi(const char *ssid, const char *pass)
               nvs_set_str(h, "pass", pass) == ESP_OK && nvs_commit(h) == ESP_OK;
     nvs_close(h);
     if (ok) {
-        esp_wifi_disconnect();      /* the disconnect event reconnects */
+        if (ip_str[0]) {
+            esp_wifi_disconnect();  /* the disconnect event reconnects */
+        } else {
+            connect_sta();          /* not connected: no event will come */
+        }
     }
     return ok;
 }
