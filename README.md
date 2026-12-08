@@ -143,7 +143,7 @@ session can drive the radio at a time. The others get `busy`.
 ### From a computer
 
 ```
-export FT7900_PASSWORD=something-long
+export FT7900_PASSWORD=something-long   # or put it in ~/.config/ft7900-password
 tools/ft7900.py show
 tools/ft7900.py "press VM_MW" "tune 146.52" "menu SQL.TYP"
 tools/ft7900.py --watch

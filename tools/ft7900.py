@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Send commands to the FT7900 radio controller over Wi-Fi.
 
-    FT7900_PASSWORD=... tools/ft7900.py [--host ft7900.local] show
+    tools/ft7900.py [--host ft7900.local] show
     tools/ft7900.py "menu DIMMER" "tune 146.52"
     tools/ft7900.py --watch          # print display changes until Ctrl+C
 
+The password comes from $FT7900_PASSWORD, or else ~/.config/ft7900-password.
 Each argument is one command; output is printed as it arrives. Exit status
 is 1 if any command ends with an error.
 """
@@ -23,8 +24,12 @@ def main():
     ap.add_argument("commands", nargs="*")
     args = ap.parse_args()
     password = os.environ.get("FT7900_PASSWORD")
+    pw_file = os.path.expanduser("~/.config/ft7900-password")
+    if not password and os.path.exists(pw_file):
+        with open(pw_file) as f:
+            password = f.read().strip()
     if not password:
-        sys.exit("set FT7900_PASSWORD")
+        sys.exit(f"set FT7900_PASSWORD or put the password in {pw_file}")
 
     s = socket.create_connection((args.host, args.port), timeout=60)
     f = s.makefile("rw", newline="\r\n")
