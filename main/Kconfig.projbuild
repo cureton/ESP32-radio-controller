@@ -1,0 +1,51 @@
+menu "FT7900 radio controller"
+
+    comment "Pins: defaults suit the Heltec WiFi Kit 32 V3 header"
+
+    config RC_HEAD_RX_GPIO
+        int "Head TX -> this pin (head's keypad frames in)"
+        default 4
+    config RC_HEAD_TX_GPIO
+        int "This pin -> head RX (display frames out)"
+        default 5
+    config RC_BODY_RX_GPIO
+        int "Body TX -> this pin (display frames in)"
+        default 6
+    config RC_BODY_TX_GPIO
+        int "This pin -> body RX (keypad frames out)"
+        default 7
+    config RC_BYPASS_GPIO
+        int "Bypass switch control (-1: none); high = through the ESP32"
+        default 47
+
+    config RC_OLED_SDA_GPIO
+        int "OLED I2C SDA"
+        default 17
+    config RC_OLED_SCL_GPIO
+        int "OLED I2C SCL"
+        default 18
+    config RC_OLED_RST_GPIO
+        int "OLED reset (-1: none)"
+        default 21
+    config RC_OLED_VEXT_GPIO
+        int "Vext enable, low = OLED powered (-1: none)"
+        default 36
+
+    config RC_HEADLESS_FRAMES
+        bool "Send keypad frames when no head is connected"
+        default y
+
+    config RC_HOSTNAME
+        string "Hostname (DHCP and mDNS)"
+        default "ft7900"
+    config RC_TCP_PORT
+        int "TCP command port"
+        default 7900
+    config RC_WIFI_SSID
+        string "Default Wi-Fi SSID (the console `wifi` command overrides)"
+        default ""
+    config RC_WIFI_PASSWORD
+        string "Default Wi-Fi password"
+        default ""
+
+endmenu

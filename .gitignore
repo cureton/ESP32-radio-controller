@@ -1,8 +1,6 @@
-bin/
-*.elf
-*.bin
-*.hex
-*.map
-*.o
-*.d
-generated.*.ld
+build/
+managed_components/
+dependencies.lock
+sdkconfig
+sdkconfig.old
+__pycache__/

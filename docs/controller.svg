@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="360" viewBox="0 0 820 360" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <rect width="820" height="360" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+  </defs>
+  <text x="20" y="30" font-size="18" font-weight="bold">FT7900 radio controller</text>
+  <!-- head -->
+  <rect x="20" y="70" width="170" height="120" rx="10" fill="#e8eef7" stroke="#345"/>
+  <text x="105" y="100" text-anchor="middle" font-weight="bold">FT-7900 head</text>
+  <text x="105" y="122" text-anchor="middle">LCD, keys, DIAL,</text>
+  <text x="105" y="140" text-anchor="middle">VOL/SQL, mic</text>
+  <text x="105" y="170" text-anchor="middle" fill="#666" font-size="12">optional</text>
+  <!-- controller -->
+  <rect x="300" y="50" width="220" height="160" rx="10" fill="#fff4dc" stroke="#a70"/>
+  <text x="410" y="78" text-anchor="middle" font-weight="bold">ESP32 controller</text>
+  <text x="410" y="98" text-anchor="middle" font-size="12">Heltec WiFi Kit 32 V3</text>
+  <text x="410" y="124" text-anchor="middle" font-size="12">decodes the display</text>
+  <text x="410" y="142" text-anchor="middle" font-size="12">merges key presses into</text>
+  <text x="410" y="158" text-anchor="middle" font-size="12">the head's keypad frames</text>
+  <text x="410" y="184" text-anchor="middle" font-size="12">PTT never set</text>
+  <!-- body -->
+  <rect x="630" y="70" width="170" height="120" rx="10" fill="#e8f4ea" stroke="#363"/>
+  <text x="715" y="100" text-anchor="middle" font-weight="bold">FT-7900 body</text>
+  <text x="715" y="122" text-anchor="middle">receiver,</text>
+  <text x="715" y="140" text-anchor="middle">transmitter, CPU</text>
+  <!-- links -->
+  <line x1="190" y1="105" x2="298" y2="105" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <text x="244" y="97" text-anchor="middle" font-size="11">keypad 13 B</text>
+  <line x1="298" y1="155" x2="192" y2="155" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <text x="244" y="172" text-anchor="middle" font-size="11">display 42 B</text>
+  <line x1="520" y1="105" x2="628" y2="105" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <text x="574" y="97" text-anchor="middle" font-size="11">keypad + keys</text>
+  <line x1="628" y1="155" x2="522" y2="155" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+  <text x="574" y="172" text-anchor="middle" font-size="11">display</text>
+  <!-- power -->
+  <text x="410" y="232" text-anchor="middle" font-size="12" fill="#a70">9 V from the head cable → buck → 5 V pin</text>
+  <!-- wifi -->
+  <rect x="300" y="270" width="220" height="70" rx="10" fill="#f2f2f2" stroke="#555"/>
+  <text x="410" y="297" text-anchor="middle" font-weight="bold">computer / phone</text>
+  <text x="410" y="318" text-anchor="middle" font-size="12">tools/ft7900.py, nc</text>
+  <line x1="410" y1="268" x2="410" y2="242" stroke="#06c" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#a)"/>
+  <text x="420" y="258" font-size="12" fill="#06c">Wi-Fi, TCP 7900</text>
+</svg>
